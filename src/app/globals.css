@@ -1,0 +1,187 @@
+@import "tailwindcss";
+
+/* Class-based dark mode: the `.dark` class is applied to <html> by the theme
+   provider before first paint (inline script in app/layout.tsx), so there is
+   no flash of the wrong theme. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ---------------------------------------------------------------------------
+   FORME design tokens
+   Visual direction: editorial + athletic.
+   Restrained palette, warm neutrals, one brand accent, no gradients.
+   --------------------------------------------------------------------------- */
+
+:root,
+.light {
+  /* Surfaces */
+  --background: #faf9f6; /* warm off-white */
+  --foreground: #21201b; /* charcoal */
+  --card: #ffffff;
+  --card-foreground: #21201b;
+  --secondary: #f1efe9; /* soft neutral grey */
+  --secondary-foreground: #3c3b34;
+  --muted: #f1efe9;
+  --muted-foreground: #6f6c63;
+
+  /* Lines and controls */
+  --border: #e5e2da; /* subtle warm grey */
+  --input: #e5e2da;
+  --ring: #64711c;
+
+  /* Brand accent: restrained lime */
+  --accent: #64711c;
+  --accent-foreground: #faf9f6;
+  --accent-soft: #eef0dc; /* 10%-ish tint for backgrounds */
+
+  /* Actions */
+  --primary: #21201b;
+  --primary-foreground: #faf9f6;
+  --destructive: #b3261e;
+  --destructive-foreground: #ffffff;
+
+  color-scheme: light;
+}
+
+.dark {
+  --background: #161511; /* deep charcoal */
+  --foreground: #f4f2eb; /* warm white */
+  --card: #1d1c17; /* graphite */
+  --card-foreground: #f4f2eb;
+  --secondary: #24231d;
+  --secondary-foreground: #e4e1d8;
+  --muted: #24231d;
+  --muted-foreground: #a8a499;
+
+  --border: #35342c;
+  --input: #35342c;
+  --ring: #b8c85a;
+
+  --accent: #b8c85a;
+  --accent-foreground: #161511;
+  --accent-soft: #2a2b1a;
+
+  --primary: #f4f2eb;
+  --primary-foreground: #161511;
+  --destructive: #e0746a;
+  --destructive-foreground: #161511;
+
+  color-scheme: dark;
+}
+
+/* Map semantic variables into Tailwind's theme so utilities like
+   `bg-background`, `text-muted-foreground`, `border-border` are generated. */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent-soft: var(--accent-soft);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+
+  /* Typography: editorial serif for headings, readable sans for the body. */
+  --font-sans:
+    ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  --font-display:
+    "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, Charter,
+    "Times New Roman", serif;
+
+  /* Radius scale — deliberately restrained (editorial, not bubbly). */
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius: 0.5rem;
+
+  /* Shadows: barely-there, paper-like elevation. */
+  --shadow-card: 0 1px 2px 0 rgb(28 27 22 / 0.05);
+  --shadow-pop: 0 4px 16px 0 rgb(28 27 22 / 0.1);
+}
+
+/* ---------------------------------------------------------------------------
+   Base
+   --------------------------------------------------------------------------- */
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Editorial headings: display serif, tight tracking, balanced lines. */
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background-color: var(--accent-soft);
+    color: var(--foreground);
+  }
+
+  /* Consistent, visible focus for keyboard users (a11y requirement). */
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  /* Measurement/stat numerals: tabular figures keep columns aligned. */
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Layout primitives
+   --------------------------------------------------------------------------- */
+
+@layer components {
+  /* Mobile bottom nav sits over the iOS/Android safe area. */
+  .safe-bottom {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  /* Responsive content column shared by every page. */
+  .page-column {
+    width: 100%;
+    max-width: 40rem; /* 640px — comfortable mobile reading width */
+    margin-inline: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

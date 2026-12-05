@@ -1,0 +1,37 @@
+{
+  "app": {
+    "name": "FORME",
+    "tagline": "Train with intent.",
+    "offline": "Offline — showing your saved data"
+  },
+  "nav": {
+    "home": "Home",
+    "workouts": "Workouts",
+    "progress": "Progress",
+    "activity": "Activity",
+    "profile": "Profile",
+    "exercises": "Exercises",
+    "settings": "Settings"
+  },
+  "home": {
+    "setup": "Set up FORME",
+    "continueSetup": "Continue setup",
+    "goToWorkouts": "Go to Workouts"
+  },
+  "onboarding": {
+    "title": "Let's set up your training log.",
+    "stepWelcome": "Welcome",
+    "stepProfile": "Profile",
+    "stepDone": "Done",
+    "nameLabel": "Display name",
+    "unitsMetric": "Metric",
+    "unitsImperial": "Imperial",
+    "createProfile": "Create profile"
+  },
+  "common": {
+    "cancel": "Cancel",
+    "save": "Save",
+    "back": "Back",
+    "offlineFallbackTitle": "You're offline"
+  }
+}

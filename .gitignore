@@ -1,0 +1,30 @@
+# dependencies
+node_modules/
+
+# next.js build output
+.next/
+out/
+next-env.d.ts
+
+# sandbox tooling (not part of the app)
+skills/
+upload/
+
+# local env files — never commit secrets
+.env
+.env*.local
+
+# generated service worker (compiled by Serwist)
+public/sw.js
+public/swe-worker*.js
+
+# testing
+coverage/
+playwright-report/
+test-results/
+blob-report/
+playwright/.cache/
+
+# misc
+*.tsbuildinfo
+.DS_Store

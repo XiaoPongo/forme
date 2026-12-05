@@ -1,0 +1,37 @@
+{
+  "app": {
+    "name": "FORME",
+    "tagline": "मंशा से ट्रेनिंग।",
+    "offline": "ऑफ़लाइन — आपका सहेजा डेटा दिख रहा है"
+  },
+  "nav": {
+    "home": "होम",
+    "workouts": "वर्कआउट",
+    "progress": "प्रगति",
+    "activity": "गतिविधि",
+    "profile": "प्रोफ़ाइल",
+    "exercises": "व्यायाम",
+    "settings": "सेटिंग्स"
+  },
+  "home": {
+    "setup": "FORME सेट अप करें",
+    "continueSetup": "सेटअप जारी रखें",
+    "goToWorkouts": "वर्कआउट पर जाएँ"
+  },
+  "onboarding": {
+    "title": "आइए आपका ट्रेनिंग लॉग सेट अप करें।",
+    "stepWelcome": "स्वागत",
+    "stepProfile": "प्रोफ़ाइल",
+    "stepDone": "पूर्ण",
+    "nameLabel": "प्रदर्शित नाम",
+    "unitsMetric": "मीट्रिक",
+    "unitsImperial": "इम्पीरियल",
+    "createProfile": "प्रोफ़ाइल बनाएँ"
+  },
+  "common": {
+    "cancel": "रद्द करें",
+    "save": "सहेजें",
+    "back": "वापस",
+    "offlineFallbackTitle": "आप ऑफ़लाइन हैं"
+  }
+}
